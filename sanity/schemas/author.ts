@@ -1,0 +1,12 @@
+import { defineField, defineType } from "sanity";
+
+export const author = defineType({
+  name: "author",
+  title: "Author",
+  type: "document",
+  fields: [
+    defineField({ name: "name", type: "string", validation: (Rule) => Rule.required() }),
+    defineField({ name: "bio", type: "text", rows: 3 }),
+    defineField({ name: "avatar", type: "image", options: { hotspot: true } })
+  ]
+});
